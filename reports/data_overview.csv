@@ -1,0 +1,14 @@
+file,rows,columns,missing_cells_pct,duplicated_rows
+athletes,11113,36,25.4,0
+coaches,974,12,5.1,0
+events,329,5,0.0,0
+medallists,2315,21,4.7,0
+medals,1044,13,0.1,0
+medals_total,92,7,0.0,0
+nocs,224,5,0.0,0
+schedules,3895,16,0.2,8
+schedules_preliminary,2298,18,41.0,292
+teams,1698,16,17.2,0
+technical_officials,1021,11,8.9,0
+torch_route,73,7,1.2,0
+venues,35,6,1.0,0
