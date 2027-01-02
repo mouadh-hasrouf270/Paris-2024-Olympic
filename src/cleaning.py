@@ -33,6 +33,8 @@ VENUE_ALIASES = {
 }
 
 SPORT_ALIASES = {"Trampoline": "Trampoline Gymnastics"}
+TABLE_NAMES = ["athletes", "medals", "medallists", "participation", "schedule", "venues", "events"]
+TEXT_COLUMNS = {"athletes": ["disciplines", "events"], "medals": ["iso3"], "venues": ["sports"]}
 
 
 def read_raw(name):
@@ -63,7 +65,7 @@ def clean_athletes(countries):
     athletes["coach"] = athletes["coach"].str.replace(r"<br\s*/?>", "; ", regex=True).str.strip()
     columns = [
         "code", "name", "name_tv", "gender", "function", "country_code", "country", "continent",
-        "height", "weight", "age", "birth_date", "birth_place", "coach", "disciplines", "events",
+        "height", "weight", "age", "coach", "disciplines", "events",
     ]
     return athletes[columns]
 
@@ -133,6 +135,25 @@ def save_tables(tables):
     PROCESSED.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(PROCESSED / f"{name}.csv", index=False)
+
+
+def load_processed():
+    tables = {}
+    for name in TABLE_NAMES:
+        dates = ["start", "end"] if name == "schedule" else False
+        table = pd.read_csv(PROCESSED / f"{name}.csv", parse_dates=dates)
+        for column in TEXT_COLUMNS.get(name, []):
+            table[column] = table[column].fillna("")
+        tables[name] = table
+    return tables
+
+
+def load_tables():
+    if not (RAW / "athletes.csv").exists():
+        return load_processed()
+    tables = build_tables()
+    save_tables(tables)
+    return tables
 
 
 if __name__ == "__main__":

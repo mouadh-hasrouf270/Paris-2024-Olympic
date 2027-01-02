@@ -6,6 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import app
+from src.cleaning import load_processed
 from src.filters import MEDAL_TYPES, Selection, filter_athletes, filter_medals
 
 SELECTIONS = [
@@ -67,3 +68,13 @@ def test_profile_handles_missing_values():
     code = int(app.ATHLETES[app.ATHLETES["weight"].isna()]["code"].iloc[0])
     assert "Not available" in app.show_profile(code)
     assert "No athlete selected" in app.show_profile(None)
+
+
+def test_saved_tables_give_the_same_views_as_raw_data():
+    saved = load_processed()
+    assert set(saved) == set(app.TABLES)
+    for name, table in saved.items():
+        assert len(table) == len(app.TABLES[name])
+        assert list(table.columns) == list(app.TABLES[name].columns)
+    assert saved["athletes"]["disciplines"].notna().all()
+    assert str(saved["schedule"]["start"].dtype).startswith("datetime64")

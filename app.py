@@ -1,7 +1,7 @@
 import gradio as gr
 
 from src import charts, prediction_tab
-from src.cleaning import build_tables, save_tables
+from src.cleaning import load_tables
 from src.filters import (
     MEDAL_TYPES,
     Selection,
@@ -14,10 +14,20 @@ from src.filters import (
 )
 from src.profile import profile_card
 
+try:
+    import spaces
+except ImportError:
+    spaces = None
+
+if spaces:
+
+    @spaces.GPU
+    def zerogpu_startup_check():
+        return True
+
 MATCH_LIMIT = 100
 
-TABLES = build_tables()
-save_tables(TABLES)
+TABLES = load_tables()
 
 ATHLETES = TABLES["athletes"]
 MEDALS = TABLES["medals"]

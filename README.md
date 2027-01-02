@@ -15,6 +15,7 @@ src/train.py       training, sweep and artifacts
 src/predict.py     inference and explanations
 src/monitor.py     inference logging and drift
 models/            trained model and its metadata
+deploy.py          upload to Hugging Face Spaces
 data/raw/          dataset files (not versioned)
 data/processed/    cleaned tables (generated, not versioned)
 data/reference/    continent, ISO codes and venue coordinates
@@ -26,7 +27,7 @@ tests/             automated tests
 ## Setup
 
 1. Download the dataset from Kaggle and extract it into `data/raw/`.
-2. Install the dependencies: `pip install -r requirements.txt`
+2. Install the dependencies: `pip install -r requirements-dev.txt`
 3. Start the dashboard with `python app.py` and open http://127.0.0.1:7860.
 4. Run the tests with `pytest`.
 
@@ -75,6 +76,21 @@ After `wandb login`, training runs a Bayesian sweep, uploads the dataset and mod
 and the application sends each prediction, its latency, drift figures and user feedback to the same project.
 
 W&B project: https://forge.coreweave.com/wandb/ma-hasourf-esi-sba/paris2024-olympics
+
+## Deployment on Hugging Face Spaces
+
+```
+hf auth login
+python deploy.py username/paris2024-olympics
+```
+
+The script cleans the data and uploads the application, the model and the cleaned tables. The raw dataset is not uploaded.
+Free accounts need ZeroGPU hardware (the default), a verified email and an account older than 30 days.
+PRO accounts can add `--hardware cpu-basic`.
+
+For live W&B logging, add a secret named `WANDB_API_KEY` in the Space settings.
+
+Live application: add the link here.
 
 ## Progress
 
