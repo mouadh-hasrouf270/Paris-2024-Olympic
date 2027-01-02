@@ -84,11 +84,7 @@ hf auth login
 python deploy.py username/paris2024-olympics
 ```
 
-The script cleans the data and uploads the application, the model and the cleaned tables. The raw dataset is not uploaded.
-Free accounts need ZeroGPU hardware (the default), a verified email and an account older than 30 days.
-PRO accounts can add `--hardware cpu-basic`.
-
-For live W&B logging, add a secret named `WANDB_API_KEY` in the Space settings.
+The script cleans the data and uploads the application, the model and the cleaned tables.
 
 Live application: https://huggingface.co/spaces/mouadh23/paris2024-olympics
 
