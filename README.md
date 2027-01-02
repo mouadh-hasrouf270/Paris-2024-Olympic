@@ -58,10 +58,10 @@ Cross-validation on the training data:
 | base_rate | 0.476 | 0.167 | 0.466 |
 | logistic_regression | 0.650 | 0.265 | 0.451 |
 | random_forest | 0.616 | 0.215 | 0.468 |
-| lightgbm | 0.659 | 0.256 | 0.446 |
+| lightgbm | 0.658 | 0.252 | 0.447 |
 
-Over 15 splits of the full data, LightGBM reaches ROC-AUC 0.676 ± 0.047.
-The single held-out split gives 0.760, which is on the favourable side. The model is only slightly better than logistic regression.
+Over 15 splits of the full data, LightGBM reaches ROC-AUC 0.674 ± 0.043.
+The single held-out split gives 0.744, which is on the favourable side. The model is only slightly better than logistic regression.
 
 ## Training and tracking
 
@@ -74,14 +74,15 @@ Without a login, training runs are stored offline in `wandb/` and the applicatio
 After `wandb login`, training runs a Bayesian sweep, uploads the dataset and model as artifacts and links the model to the registry,
 and the application sends each prediction, its latency, drift figures and user feedback to the same project.
 
-W&B project: add the public link here.
+W&B project: https://forge.coreweave.com/wandb/ma-hasourf-esi-sba/paris2024-olympics
 
 ## Progress
 
 - [x] Data exploration
 - [x] Data cleaning
 - [x] Model training and W&B tracking code
-- [ ] Online W&B runs and public project link
+- [x] Online W&B runs
+- [ ] Make the W&B project public
 - [x] Analytics dashboard
 - [x] Prediction tab
 - [ ] Deployment
