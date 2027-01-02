@@ -90,7 +90,7 @@ PRO accounts can add `--hardware cpu-basic`.
 
 For live W&B logging, add a secret named `WANDB_API_KEY` in the Space settings.
 
-Live application: add the link here.
+Live application: https://huggingface.co/spaces/mouadh23/paris2024-olympics
 
 ## Progress
 
@@ -101,4 +101,5 @@ Live application: add the link here.
 - [ ] Make the W&B project public
 - [x] Analytics dashboard
 - [x] Prediction tab
-- [ ] Deployment
+- [x] Deployment
+- [ ] Video demo
