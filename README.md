@@ -75,7 +75,7 @@ Without a login, training runs are stored offline in `wandb/` and the applicatio
 After `wandb login`, training runs a Bayesian sweep, uploads the dataset and model as artifacts and links the model to the registry,
 and the application sends each prediction, its latency, drift figures and user feedback to the same project.
 
-W&B project: https://forge.coreweave.com/wandb/ma-hasourf-esi-sba/paris2024-olympics
+W&B report (view only, no account needed): [experiments, sweep, loss curves and monitoring](https://forge.coreweave.com/wandb/ma-hasourf-esi-sba/paris2024-olympics/reports/Paris-2024-medal-prediction:-experiments-and-monitoring--VmlldzoxODQ5NzIyMQ==?accessToken=ig0wrfb7jxi1lzngmapa1n2tyiuqvv73xhufb2fdl9wcevfv6wddinsm0kxo2odu)
 
 ## Deployment on Hugging Face Spaces
 
@@ -98,7 +98,7 @@ Live application: https://huggingface.co/spaces/mouadh23/paris2024-olympics
 - [x] Data cleaning
 - [x] Model training and W&B tracking code
 - [x] Online W&B runs
-- [ ] Make the W&B project public
+- [x] Shareable W&B report
 - [x] Analytics dashboard
 - [x] Prediction tab
 - [x] Deployment
