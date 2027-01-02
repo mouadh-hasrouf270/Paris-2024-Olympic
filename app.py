@@ -1,6 +1,6 @@
 import gradio as gr
 
-from src import charts
+from src import charts, prediction_tab
 from src.cleaning import build_tables, save_tables
 from src.filters import (
     MEDAL_TYPES,
@@ -140,7 +140,7 @@ with gr.Blocks(title="Paris 2024 Olympics") as demo:
             with gr.Row():
                 donut = gr.Plot(show_label=False)
                 top_ten = gr.Plot(show_label=False)
-        with gr.Tab("Global and continental"):
+        with gr.Tab("World"):
             world_map = gr.Plot(show_label=False)
             hierarchy = gr.Plot(show_label=False)
             by_continent = gr.Plot(show_label=False)
@@ -156,7 +156,7 @@ with gr.Blocks(title="Paris 2024 Olympics") as demo:
                 genders = gr.Plot(show_label=False)
             sport_ages = gr.Plot(show_label=False)
             continent_genders = gr.Plot(show_label=False)
-        with gr.Tab("Competition and schedule"):
+        with gr.Tab("Schedule"):
             gr.Markdown(
                 "The sport filter applies here. A country filter keeps the sports that country entered. "
                 "The medal type filter does not apply to the schedule."
@@ -165,6 +165,8 @@ with gr.Blocks(title="Paris 2024 Olympics") as demo:
             day = gr.Dropdown(DAYS, value=DEFAULT_DAY, label="Day")
             sessions = gr.Plot(show_label=False)
             venues_plot = gr.Plot(show_label=False)
+        with gr.Tab("Prediction"):
+            prediction_tab.build(ATHLETES, MEDALLISTS)
 
     filters = [countries, sports, medal_types]
     outputs = [

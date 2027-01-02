@@ -1,0 +1,162 @@
+{
+  "features": [
+    "sport",
+    "gender",
+    "age",
+    "height",
+    "events_entered",
+    "squad_size",
+    "delegation_size"
+  ],
+  "categories": {
+    "sport": [
+      "3x3 Basketball",
+      "Archery",
+      "Artistic Gymnastics",
+      "Artistic Swimming",
+      "Athletics",
+      "Badminton",
+      "Basketball",
+      "Beach Volleyball",
+      "Boxing",
+      "Breaking",
+      "Canoe Slalom",
+      "Canoe Sprint",
+      "Cycling BMX Freestyle",
+      "Cycling BMX Racing",
+      "Cycling Mountain Bike",
+      "Cycling Road",
+      "Cycling Track",
+      "Diving",
+      "Equestrian",
+      "Fencing",
+      "Football",
+      "Golf",
+      "Handball",
+      "Hockey",
+      "Judo",
+      "Marathon Swimming",
+      "Modern Pentathlon",
+      "Rhythmic Gymnastics",
+      "Rowing",
+      "Rugby Sevens",
+      "Sailing",
+      "Shooting",
+      "Skateboarding",
+      "Sport Climbing",
+      "Surfing",
+      "Swimming",
+      "Table Tennis",
+      "Taekwondo",
+      "Tennis",
+      "Trampoline Gymnastics",
+      "Triathlon",
+      "Volleyball",
+      "Water Polo",
+      "Weightlifting",
+      "Wrestling"
+    ],
+    "gender": [
+      "Female",
+      "Male"
+    ]
+  },
+  "threshold": 0.15735654320446893,
+  "base_rate": 0.17625979843225084,
+  "params": {
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_child_samples": 80,
+    "feature_fraction": 0.6,
+    "bagging_fraction": 0.7,
+    "lambda_l2": 0
+  },
+  "rounds": 22,
+  "reference": {
+    "mean_probability": 0.17607812927894292,
+    "bins": [
+      0.0,
+      0.09700061536141302,
+      0.11527664441973151,
+      0.1286621443913685,
+      0.14641470639072074,
+      0.16348810236874053,
+      0.1792160734345476,
+      0.20099464949464563,
+      0.22913455388943382,
+      0.2690520566523029,
+      1.0
+    ],
+    "shares": [
+      0.1,
+      0.1,
+      0.1,
+      0.09977603583426652,
+      0.10011198208286674,
+      0.09932810750279955,
+      0.10078387458006718,
+      0.09988801791713325,
+      0.09966405375139978,
+      0.10044792833146697
+    ]
+  },
+  "cross_validation": {
+    "base_rate": {
+      "roc_auc": 0.4755422278004523,
+      "average_precision": 0.1671836615827171,
+      "log_loss": 0.46601307629933836,
+      "brier": 0.1452911165753044,
+      "f1": 0.2996953541507997,
+      "precision": 0.17625979843225084,
+      "recall": 1.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.6498562747833369,
+      "average_precision": 0.2647163315173215,
+      "log_loss": 0.4508920745585111,
+      "brier": 0.14190731621741987,
+      "f1": 0.35575732562938506,
+      "precision": 0.2270412642669008,
+      "recall": 0.8214739517153749
+    },
+    "random_forest": {
+      "roc_auc": 0.6163069606499859,
+      "average_precision": 0.2148971197164632,
+      "log_loss": 0.468107508321615,
+      "brier": 0.14871237849161525,
+      "f1": 0.3489246503233569,
+      "precision": 0.22857142857142856,
+      "recall": 0.7369758576874206
+    },
+    "lightgbm": {
+      "roc_auc": 0.6594370922128415,
+      "average_precision": 0.2564622508984648,
+      "log_loss": 0.44611921035334645,
+      "brier": 0.14031693597173614,
+      "f1": 0.36983503534956796,
+      "precision": 0.24566896263828011,
+      "recall": 0.7477763659466328
+    }
+  },
+  "test": {
+    "roc_auc": 0.7600723470613799,
+    "average_precision": 0.48137062136033054,
+    "log_loss": 0.4529785351884633,
+    "brier": 0.14518383057743786,
+    "f1": 0.4550979068197164,
+    "precision": 0.32435033686236764,
+    "recall": 0.7624434389140271
+  },
+  "repeated_splits": {
+    "splits": 15,
+    "roc_auc_mean": 0.6760447537061816,
+    "roc_auc_std": 0.04712774317084231,
+    "average_precision_mean": 0.30815626000094737,
+    "average_precision_std": 0.08104666709728878
+  },
+  "rows": {
+    "train": 8930,
+    "test": 2212
+  },
+  "max_events": 9
+}
